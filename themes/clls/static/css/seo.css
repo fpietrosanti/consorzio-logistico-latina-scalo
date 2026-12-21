@@ -131,3 +131,11 @@ main { min-height: 60vh; }
 .cookie-btn { font: inherit; font-weight: 600; padding: .55rem 1.1rem; border-radius: var(--radius-sm); border: 1px solid var(--primary-700); background: var(--primary-700); color: var(--white); cursor: pointer; }
 .cookie-btn:focus-visible { outline: 3px solid var(--accent-400); outline-offset: 2px; }
 @media (max-width: 480px) { .cookie-actions { justify-content: stretch; } .cookie-btn { flex: 1; } }
+
+/* Dati societari (#dati-societari, issue #3) */
+.company-data dl{margin:0}
+.company-data dt{font-weight:600;margin-top:.5rem}
+.company-data dt:first-child{margin-top:0}
+.company-data dd{margin:0}
+.company-data .sdi-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1px;font-size:1.05em}
+#dati-societari{scroll-margin-top:90px}

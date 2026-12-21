@@ -182,6 +182,7 @@
         <div class="contact-item"><h3>{{ i18n "contact_phone" }}</h3><p><a href="tel:{{ site.Params.telefonoE164 }}">{{ site.Params.telefono }}</a></p></div>
         <div class="contact-item"><h3>{{ i18n "contact_email" }}</h3><p><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p></div>
         <div class="contact-item"><h3>{{ i18n "contact_pec" }}</h3><p>{{ site.Params.pec }}</p></div>
+        {{ partial "companydata.html" . }}
       </div>
     </div>
   </div>

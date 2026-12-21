@@ -1,0 +1,14 @@
+{{- /* Dati societari con ancora fissa: consorziologistico.it/#dati-societari (issue #3) */ -}}
+{{- with site.Params }}
+<div class="contact-item company-data" id="dati-societari">
+  <h3>{{ i18n "company_data" }}</h3>
+  <dl>
+    <dt>{{ .ragioneSociale }}</dt>
+    <dd>{{ i18n "registered_office" }}: {{ .via }}, {{ .localita }}, {{ .cap }} {{ .citta }} ({{ .provincia }})</dd>
+    {{- with .piva }}<dt>{{ i18n "vat_number" }}</dt><dd>{{ . }}</dd>{{ end }}
+    {{- with .codiceFiscale }}<dt>{{ i18n "tax_code" }}</dt><dd>{{ . }}</dd>{{ end }}
+    <dt>{{ i18n "contact_pec" }}</dt><dd>{{ .pec }}</dd>
+    {{- with .sdi }}<dt>{{ i18n "sdi_code" }}</dt><dd><strong class="sdi-code">{{ . }}</strong></dd>{{ end }}
+  </dl>
+</div>
+{{- end }}

@@ -8,6 +8,9 @@
   "image" (slice (printf "img/og/%s.jpg" site.Language.Lang | absURL) ("img/sede/magazzino-1.webp" | absURL))
   "telephone" site.Params.telefonoE164
   "email" site.Params.email
+  "vatID" (printf "IT%s" site.Params.piva)
+  "taxID" site.Params.codiceFiscale
+  "legalName" site.Params.ragioneSociale
   "description" (i18n "home_description")
   "address" (dict "@type" "PostalAddress" "streetAddress" site.Params.via "addressLocality" site.Params.citta "postalCode" site.Params.cap "addressRegion" site.Params.provincia "addressCountry" "IT")
   "geo" (dict "@type" "GeoCoordinates" "latitude" site.Params.lat "longitude" site.Params.lon)

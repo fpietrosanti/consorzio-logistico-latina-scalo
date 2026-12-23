@@ -5,8 +5,12 @@
   <dl>
     <dt>{{ .ragioneSociale }}</dt>
     <dd>{{ i18n "registered_office" }}: {{ .via }}, {{ .localita }}, {{ .cap }} {{ .citta }} ({{ .provincia }})</dd>
-    {{- with .piva }}<dt>{{ i18n "vat_number" }}</dt><dd>{{ . }}</dd>{{ end }}
+    {{- if and .piva (eq .piva .codiceFiscale) }}<dt>{{ i18n "vat_number" }} / {{ i18n "tax_code" }}</dt><dd>{{ if ne site.Language.Lang "it" }}IT{{ end }}{{ .piva }}</dd>
+    {{- else }}
+    {{- with .piva }}<dt>{{ i18n "vat_number" }}</dt><dd>{{ if ne site.Language.Lang "it" }}IT{{ end }}{{ . }}</dd>{{ end }}
     {{- with .codiceFiscale }}<dt>{{ i18n "tax_code" }}</dt><dd>{{ . }}</dd>{{ end }}
+    {{- end }}
+    {{- with .rea }}<dt>{{ i18n "rea_number" }}</dt><dd>{{ . }}</dd>{{ end }}
     <dt>{{ i18n "contact_pec" }}</dt><dd>{{ .pec }}</dd>
     {{- with .sdi }}<dt>{{ i18n "sdi_code" }}</dt><dd><strong class="sdi-code">{{ . }}</strong></dd>{{ end }}
   </dl>

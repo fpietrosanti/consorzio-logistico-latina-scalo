@@ -41,6 +41,6 @@
     {{- range site.Languages }}<a href="{{ cond (eq .Lang "it") "/" (printf "/%s/" .Lang) }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}">{{ .Label }}</a>{{ end }}
   </nav>
   <div class="footer-bottom">
-    <p>&copy; {{ now.Year }} Consorzio Logistico Latina Scalo. {{ i18n "footer_rights" }}</p>
+    <p>&copy; {{ now.Year }} Consorzio Logistico Latina Scalo. {{ i18n "footer_rights" }}{{ with site.Params.piva }} · {{ i18n "vat_number" }} {{ if ne site.Language.Lang "it" }}IT{{ end }}{{ . }}{{ end }}</p>
   </div>
 </footer>
